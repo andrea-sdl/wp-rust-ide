@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+assets/
+plugin/runtime/*.wasm
+plugin/runtime/*.tar
+site/wordpress.js

@@ -1,0 +1,9 @@
+# Runtime sources
+
+- Browser rustc and x86_64-unknown-linux-musl standard library from oligamiq/rust_wasm release v0.2.0. The distributed files are the Brotli-decoded contents of [rustc_opt.wasm.br](https://oligamiq.github.io/rust_wasm/v0.2.0/rustc_opt.wasm.br) and [the Linux target archive](https://oligamiq.github.io/rust_wasm/v0.2.0/x86_64-unknown-linux-musl.tar.br). [Toolchain project](https://github.com/oligamiq/rust_wasm) · [Rust licenses and third-party notices](https://www.rust-lang.org/policies/licenses)
+- Worker setup follows [Rubrc v1.2.0](https://github.com/oligamiq/rubrc/tree/v1.2.0). Browser WASI libraries are @bjorn3/browser_wasi_shim 0.4.2 and @oligami/browser_wasi_shim-threads 0.2.3. See licenses/ for Apache and MIT terms.
+- [WordPress 7.1.5](https://wordpress.org/wordpress-7.1.5.zip) and its license are included in assets/wordpress.zip. The launcher uses [WordPress Playground](https://github.com/WordPress/wordpress-playground) 3.1.66, PHP 8.3.36 from @php-wasm/web-8-3 (JSPI), and the SQLite integration ZIP from @wp-playground/cli 3.1.66. Playground packages are GPL-2.0-or-later.
+- The CLI uses Playwright 1.58.2. npm installs it separately. The package lock records JS dependency versions.
+
+- The Apple Silicon and WASI standard libraries and LLVM tool bundle come from the same [rust_wasm v0.2.0 distribution](https://github.com/oligamiq/rust_wasm). The Mach-O link definitions come from [Zig 0.14.1](https://github.com/ziglang/zig/blob/0.14.1/lib/libc/darwin/libSystem.tbd). Only the link-time definitions are included. macOS supplies libSystem when the downloaded executable runs.
+- The admin UI loads wp-components and wp-element from the running WordPress installation. CodeMirror and its Rust grammar, smol-toml and fflate are bundled into the plugin. Exact versions are recorded in package-lock.json. Dependency license files accompany the plugin.

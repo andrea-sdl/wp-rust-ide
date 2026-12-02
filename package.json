@@ -1,0 +1,29 @@
+{
+  "name": "wp-rust-ide",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "dependencies": {
+    "playwright": "1.58.2"
+  },
+  "devDependencies": {
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "@codemirror/lang-rust": "6.0.2",
+    "@oligami/browser_wasi_shim-threads": "0.2.3",
+    "@php-wasm/universal": "3.1.66",
+    "@php-wasm/web-8-3": "3.1.66",
+    "@wp-playground/wordpress": "3.1.66",
+    "codemirror": "6.0.2",
+    "esbuild": "0.25.12",
+    "fflate": "0.8.3",
+    "smol-toml": "1.9.1"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build.mjs"
+  },
+  "bin": {
+    "wp-rustc": "wp-rustc.mjs"
+  },
+  "license": "MIT"
+}
