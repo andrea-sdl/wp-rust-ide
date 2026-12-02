@@ -1,5 +1,14 @@
 (() => {
-  // node_modules/smol-toml/dist/error.js
+  // src/playground-assets.json
+  var playground_assets_default = {
+    "aarch64-apple-darwin.tar": "sha256-qljGX+vfhZU0WylZsah3ZDaJ7kv99BSW44/0cvuUmpI=",
+    "llvm_opt.wasm": "sha256-/gr/7nytHesmX3y85QWpSQnMmqCix4C1h6byncGTptw=",
+    "rustc_opt.wasm": "sha256-RyChXcAQXWO4pMof5MS5Jn1Dr49mvdGBegsYVV46d8k=",
+    "wasm32-wasip1.tar": "sha256-GpnAjeNnJKcDtrsPAGDQr7rsj/0nkbffPSHsMwNpsqA=",
+    "x86_64-unknown-linux-musl.tar": "sha256-Vw6L82j/fhDw1nl9+bItCNkrMwgNeNTrG01UJ0PB6xA="
+  };
+
+  // ../linux/node_modules/smol-toml/dist/error.js
   function getLineColFromPtr(string, ptr) {
     let lines = string.slice(0, ptr).split(/\r?\n/);
     return [lines.length, lines.pop().length + 1];
@@ -43,7 +52,7 @@ ${codeblock}`, options);
     }
   };
 
-  // node_modules/smol-toml/dist/primitive.js
+  // ../linux/node_modules/smol-toml/dist/primitive.js
   function parseString(ctx) {
     let startPtr = ctx.p;
     let c = ctx.s.charCodeAt(ctx.p++);
@@ -144,7 +153,7 @@ ${codeblock}`, options);
     TomlError.x("unfinished string", ctx, startPtr);
   }
 
-  // node_modules/smol-toml/dist/date.js
+  // ../linux/node_modules/smol-toml/dist/date.js
   var DATE_TIME_RE = /^(\d{4}-\d{2}-\d{2})?[Tt ]?(?:(\d{2}):\d{2}(?::\d{2}(?:\.\d+)?)?)?(Z|z|[-+]\d{2}:\d{2})?$/i;
   var TomlDate = class _TomlDate extends Date {
     #hasDate = false;
@@ -259,7 +268,7 @@ ${codeblock}`, options);
     }
   };
 
-  // node_modules/smol-toml/dist/extract.js
+  // ../linux/node_modules/smol-toml/dist/extract.js
   function isDigit(char, base = 10) {
     return base === 16 ? char > 47 && char < 58 || char > 64 && char < 71 || char > 96 && char < 103 : char > 47 && char < 48 + base;
   }
@@ -468,7 +477,7 @@ ${codeblock}`, options);
     }
   }
 
-  // node_modules/smol-toml/dist/util.js
+  // ../linux/node_modules/smol-toml/dist/util.js
   function skipComment(ctx) {
     for (; ctx.p < ctx.s.length; ctx.p++) {
       let c = ctx.s.charCodeAt(ctx.p);
@@ -494,7 +503,7 @@ ${codeblock}`, options);
     }
   }
 
-  // node_modules/smol-toml/dist/struct.js
+  // ../linux/node_modules/smol-toml/dist/struct.js
   function parseKey(ctx, end = 61) {
     let startPtr;
     let state = 0;
@@ -611,7 +620,7 @@ ${codeblock}`, options);
     TomlError.x("unfinished array", ctx, startPtr);
   }
 
-  // node_modules/smol-toml/dist/parse.js
+  // ../linux/node_modules/smol-toml/dist/parse.js
   function peekTable(ctx, key, table, meta, type) {
     let t = table;
     let m = meta;
@@ -754,7 +763,7 @@ ${codeblock}`, options);
     return res;
   }
 
-  // node_modules/smol-toml/dist/stringify.js
+  // ../linux/node_modules/smol-toml/dist/stringify.js
   var HAS_WELLFORMED = !!"".isWellFormed;
 
   // src/project.js
@@ -872,7 +881,7 @@ ${codeblock}`, options);
     return jobs;
   }
 
-  // node_modules/@bjorn3/browser_wasi_shim/dist/wasi_defs.js
+  // ../linux/node_modules/@bjorn3/browser_wasi_shim/dist/wasi_defs.js
   var CLOCKID_REALTIME = 0;
   var CLOCKID_MONOTONIC = 1;
   var ERRNO_SUCCESS = 0;
@@ -1081,7 +1090,7 @@ ${codeblock}`, options);
     }
   };
 
-  // node_modules/@bjorn3/browser_wasi_shim/dist/debug.js
+  // ../linux/node_modules/@bjorn3/browser_wasi_shim/dist/debug.js
   var Debug = class Debug2 {
     enable(enabled) {
       this.log = createLogger(enabled === void 0 ? true : enabled, this.prefix);
@@ -1106,7 +1115,7 @@ ${codeblock}`, options);
   }
   var debug = new Debug(false);
 
-  // node_modules/@bjorn3/browser_wasi_shim/dist/wasi.js
+  // ../linux/node_modules/@bjorn3/browser_wasi_shim/dist/wasi.js
   var WASIProcExit = class extends Error {
     constructor(code) {
       super("exit with exit code " + code);
@@ -1670,7 +1679,7 @@ ${codeblock}`, options);
     }
   };
 
-  // node_modules/@bjorn3/browser_wasi_shim/dist/fd.js
+  // ../linux/node_modules/@bjorn3/browser_wasi_shim/dist/fd.js
   var Fd = class {
     fd_allocate(offset, len) {
       return ERRNO_NOTSUP;
@@ -1770,7 +1779,7 @@ ${codeblock}`, options);
   };
   Inode.next_ino = 1n;
 
-  // node_modules/@bjorn3/browser_wasi_shim/dist/fs_mem.js
+  // ../linux/node_modules/@bjorn3/browser_wasi_shim/dist/fs_mem.js
   var OpenFile = class extends Fd {
     fd_allocate(offset, len) {
       if (this.file.size > offset + len) {
@@ -2255,7 +2264,7 @@ ${codeblock}`, options);
     }
   };
 
-  // node_modules/@oligami/browser_wasi_shim-threads/dist/browser-wasi-shim-threads.es.js
+  // ../linux/node_modules/@oligami/browser_wasi_shim-threads/dist/browser-wasi-shim-threads.es.js
   var ERRNO_SUCCESS2 = 0;
   var ERRNO_BADF2 = 8;
   var ERRNO_NAMETOOLONG2 = 37;
@@ -3511,6 +3520,17 @@ ${codeblock}`, options);
   var linux = "x86_64-unknown-linux-musl";
   var mac = "aarch64-apple-darwin";
   async function asset(name) {
+    const publicBuild = new URL(location.href).searchParams.has("playground-assets");
+    if (publicBuild && Object.hasOwn(playground_assets_default, name)) {
+      const base = "https://raw.githubusercontent.com/andrea-sdl/wp-rust-ide/main/playground/toolchain/v0.2.0/";
+      const response2 = await fetch(base + name + ".gz", {
+        credentials: "omit",
+        cache: "force-cache",
+        integrity: playground_assets_default[name]
+      });
+      if (!response2.ok) throw Error("Could not download " + name + " (" + response2.status + ")");
+      return new Response(response2.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    }
     const response = await fetch(new URL(name, location.href));
     if (!response.ok)
       throw new Error("Could not load " + name + " (" + response.status + ")");

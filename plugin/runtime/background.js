@@ -1,5 +1,5 @@
 (() => {
-  // node_modules/@oligami/browser_wasi_shim-threads/dist/worker_background_worker.min.js
+  // ../linux/node_modules/@oligami/browser_wasi_shim-threads/dist/worker_background_worker.min.js
   function worker_background_worker_min_default() {
     let worker_background;
     class AllocatorUseArrayBuffer {

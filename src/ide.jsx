@@ -261,7 +261,7 @@ function Ide() {
     setError("");
     if (!crossOriginIsolated) {
       setError(
-        "Open the included local Playground to enable the compiler’s shared memory."
+        "The compiler needs shared memory. Open the public Playground link in a current desktop Chrome or Edge tab, then click Run again."
       );
       return;
     }

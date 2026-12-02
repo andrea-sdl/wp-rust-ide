@@ -10,14 +10,15 @@
     {
       "step": "defineWpConfigConsts",
       "consts": {
-        "WP_RUST_PROJECTS_DIR": "/rust-projects"
+        "WP_RUST_PROJECTS_DIR": "/rust-projects",
+        "WP_RUST_PLAYGROUND_ASSETS": true
       }
     },
     {
       "step": "installPlugin",
       "pluginData": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/andrea-sdl/wp-rust-ide/main/playground/wp-rust.zip"
+        "url": "https://raw.githubusercontent.com/andrea-sdl/wp-rust-ide/main/playground/wp-rust.zip?build=2"
       },
       "options": {
         "activate": true

@@ -1,5 +1,5 @@
 (() => {
-  // node_modules/@oligami/browser_wasi_shim-threads/dist/browser-wasi-shim-threads.es.js
+  // ../linux/node_modules/@oligami/browser_wasi_shim-threads/dist/browser-wasi-shim-threads.es.js
   var CLOCKID_REALTIME = 0;
   var CLOCKID_MONOTONIC = 1;
   var ERRNO_SUCCESS = 0;

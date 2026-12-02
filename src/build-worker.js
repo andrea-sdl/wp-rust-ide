@@ -1,3 +1,4 @@
+import playgroundAssets from "./playground-assets.json";
 import { compilationPlan, sourcePath } from "./project.js";
 import {
   Directory,
@@ -12,6 +13,17 @@ import { WASIFarm } from "@oligami/browser_wasi_shim-threads";
 const linux = "x86_64-unknown-linux-musl";
 const mac = "aarch64-apple-darwin";
 async function asset(name) {
+  const publicBuild = new URL(location.href).searchParams.has("playground-assets");
+  if (publicBuild && Object.hasOwn(playgroundAssets, name)) {
+    const base = "https://raw.githubusercontent.com/andrea-sdl/wp-rust-ide/main/playground/toolchain/v0.2.0/";
+    const response = await fetch(base + name + ".gz", {
+      credentials: "omit",
+      cache: "force-cache",
+      integrity: playgroundAssets[name],
+    });
+    if (!response.ok) throw Error("Could not download " + name + " (" + response.status + ")");
+    return new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  }
   const response = await fetch(new URL(name, location.href));
   if (!response.ok)
     throw new Error("Could not load " + name + " (" + response.status + ")");

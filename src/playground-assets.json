@@ -1,0 +1,7 @@
+{
+  "aarch64-apple-darwin.tar": "sha256-qljGX+vfhZU0WylZsah3ZDaJ7kv99BSW44/0cvuUmpI=",
+  "llvm_opt.wasm": "sha256-/gr/7nytHesmX3y85QWpSQnMmqCix4C1h6byncGTptw=",
+  "rustc_opt.wasm": "sha256-RyChXcAQXWO4pMof5MS5Jn1Dr49mvdGBegsYVV46d8k=",
+  "wasm32-wasip1.tar": "sha256-GpnAjeNnJKcDtrsPAGDQr7rsj/0nkbffPSHsMwNpsqA=",
+  "x86_64-unknown-linux-musl.tar": "sha256-Vw6L82j/fhDw1nl9+bItCNkrMwgNeNTrG01UJ0PB6xA="
+}

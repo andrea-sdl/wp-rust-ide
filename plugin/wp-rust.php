@@ -13,6 +13,7 @@ defined( 'ABSPATH' ) || exit;
 add_action( 'admin_menu', function () {
     $page = add_management_page( 'Rust IDE', 'Rust IDE', 'manage_options', 'wp-rust', __NAMESPACE__ . '\\render' );
     add_action( 'load-' . $page, function () {
+        header( 'Document-Isolation-Policy: isolate-and-credentialless' );
         header( 'Cross-Origin-Opener-Policy: same-origin' );
         header( 'Cross-Origin-Embedder-Policy: require-corp' );
         wp_enqueue_style( 'wp-rust', plugins_url( 'admin.css', __FILE__ ), array( 'wp-components' ), '0.4.0' );
@@ -24,8 +25,12 @@ function render() {
     if ( ! current_user_can( 'manage_options' ) ) {
         wp_die( 'Administrator access required.' );
     }
+    $worker = plugins_url( 'runtime/build-worker.js', __FILE__ );
+    if ( defined( 'WP_RUST_PLAYGROUND_ASSETS' ) && WP_RUST_PLAYGROUND_ASSETS ) {
+        $worker = add_query_arg( 'playground-assets', '1', $worker );
+    }
     ?>
-    <div id="wp-rust" data-owner="<?php echo esc_attr( get_current_blog_id() . '-' . get_current_user_id() ); ?>" data-folders="<?php echo esc_url( rest_url( 'wp-rust/v1/folders' ) ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>" data-worker="<?php echo esc_url( plugins_url( 'runtime/build-worker.js', __FILE__ ) ); ?>"></div>
+    <div id="wp-rust" data-owner="<?php echo esc_attr( get_current_blog_id() . '-' . get_current_user_id() ); ?>" data-folders="<?php echo esc_url( rest_url( 'wp-rust/v1/folders' ) ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>" data-worker="<?php echo esc_url( $worker ); ?>"></div>
     <?php
 }
 

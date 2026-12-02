@@ -2,9 +2,9 @@
 
 A Rust IDE inside WordPress, made for fun. Open a Rust project under **Tools → Rust IDE**, edit its source, and build a native executable for Linux or Apple Silicon.
 
-[Try the editor in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/andrea-sdl/wp-rust-ide/main/blueprint.json) · [Download the complete local kit](https://github.com/andrea-sdl/wp-rust-ide/releases/download/v0.4.0/rust-ide-kit.zip) · [Installable plugin ZIP](https://github.com/andrea-sdl/wp-rust-ide/releases/download/v0.4.0/wp-rust-ide.zip)
+[Run Rust in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/andrea-sdl/wp-rust-ide/main/blueprint.json) · [Download the complete local kit](https://github.com/andrea-sdl/wp-rust-ide/releases/download/v0.4.0/rust-ide-kit.zip) · [Installable plugin ZIP](https://github.com/andrea-sdl/wp-rust-ide/releases/download/v0.4.0/wp-rust-ide.zip)
 
-The public Playground link loads a lightweight editor preview. Rust compilation uses WebAssembly threads and requires cross-origin isolation. Use the complete local kit for **Run**, **Test**, and **Build executable**.
+Open the Playground link in desktop Chrome or Edge and click **Run**. The first build downloads the compiler and the selected target library. The compiler runs inside your browser. **Test** runs unit tests and **Build executable** produces a native download.
 
 ## Start the complete local kit
 
@@ -58,12 +58,12 @@ The default target is x86_64-unknown-linux-musl. The CLI uses the IDE’s import
 
 ## Implementation
 
-WordPress, PHP, rustc and the linker run inside the browser. Node serves the bundled assets on loopback. The launcher supplies the cross-origin isolation headers required by the threaded compiler. The public Playground iframe lacks these headers. For a separate installation, host the plugin on a cross-origin isolated WordPress admin page with the worker scripts served from the same origin.
+WordPress, PHP, rustc and the linker run inside the browser. Node serves the bundled assets on loopback. The launcher supplies the cross-origin isolation headers required by the threaded compiler. On the public Playground, the plugin requests frame-level isolation using Document Isolation Policy. For a separate installation, host the plugin on a cross-origin isolated WordPress admin page with the worker scripts served from the same origin.
 
 The plugin is in plugin/, editable application code is in src/, and the included JS bundles can be rebuilt with npm ci and npm run build on Node 24.18+ and npm 11.16+. See THIRD-PARTY.md for the toolchain sources.
 
 ## Source and license
 
-The source checkout includes the editor and workers. For a full local development checkout, extract the runtime files from the release kit: copy its `assets/` and `plugin/runtime/` directories into the matching locations here. Run `npm ci` and `npm run build` to build the JavaScript bundles. The public preview ZIP contains the plugin UI and worker scripts.
+The source checkout includes the editor and workers. For a full local development checkout, extract the runtime files from the release kit: copy its `assets/` and `plugin/runtime/` directories into the matching locations here. Run `npm ci` and `npm run build` to build the JavaScript bundles. The Playground ZIP contains the plugin UI and worker scripts.
 
 Original project code is licensed under the [MIT License](LICENSE). Bundled dependencies retain their respective licenses. See [third-party notices](THIRD-PARTY.md).
